@@ -1,0 +1,12 @@
+{
+  "disabledLanguages": [],
+  "customThemeFolder": ".obsidian/shiki-themes",
+  "customLanguageFolder": ".obsidian/shiki-languages",
+  "darkTheme": "ssms-dark.json",
+  "lightTheme": "ssms-light.json",
+  "preferThemeColors": true,
+  "inlineHighlighting": true,
+  "ecDefaultShowLineNumbers": true,
+  "ecDefaultWrap": false,
+  "ecDefaultFrame": "auto"
+}

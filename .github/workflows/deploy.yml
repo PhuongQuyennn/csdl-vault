@@ -1,0 +1,73 @@
+name: Deploy website
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+env:
+  # Quartz v4.5.2, ghim theo commit để build luôn cho kết quả giống nhau
+  QUARTZ_REF: 4923affa7722dfc751f1074348e6dad214fe0c08
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout vault
+        uses: actions/checkout@v4
+        with:
+          path: vault
+          fetch-depth: 0 # cần lịch sử để lấy ngày cập nhật từng ghi chú
+
+      - name: Checkout Quartz
+        uses: actions/checkout@v4
+        with:
+          repository: jackyzha0/quartz
+          ref: ${{ env.QUARTZ_REF }}
+          path: quartz
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: quartz/package-lock.json
+
+      - id: pages
+        uses: actions/configure-pages@v5
+
+      - name: Build
+        env:
+          PAGES_URL: ${{ steps.pages.outputs.base_url }}
+          SITE_REPO_URL: ${{ github.server_url }}/${{ github.repository }}
+        run: |
+          export SITE_BASE_URL="${PAGES_URL#*://}"
+          cp vault/.site/quartz.config.ts vault/.site/quartz.layout.ts quartz/
+          cp vault/.site/custom.scss quartz/quartz/styles/custom.scss
+          cp -r vault/.obsidian/shiki-themes quartz/shiki-themes
+          node vault/.site/prepare.mjs vault quartz/content
+          cd quartz
+          npm ci
+          npx quartz build
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: quartz/public
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

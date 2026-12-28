@@ -1,0 +1,13 @@
+@use "./base.scss";
+
+// Khối code: viền trái như snippet sql-code.css trong Obsidian
+figure[data-rehype-pretty-code-figure] > pre {
+  border: 1px solid var(--lightgray);
+  border-left: 4px solid var(--tertiary);
+  border-radius: 6px;
+}
+
+// Bảng nhiều cột: cuộn ngang trong khung thay vì tràn trang
+.table-container {
+  overflow-x: auto;
+}

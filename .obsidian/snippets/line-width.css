@@ -1,0 +1,11 @@
+/* Độ rộng dòng của ghi chú – sửa con số dưới đây để rộng/hẹp hơn */
+body {
+  --file-line-width: 900px !important;
+}
+
+/* Áp cả Live Preview và Reading view, kể cả khi theme tự đặt max-width riêng */
+.markdown-source-view.mod-cm6.is-readable-line-width .cm-sizer,
+.markdown-source-view.mod-cm6.is-readable-line-width .cm-contentContainer,
+.markdown-preview-view.is-readable-line-width .markdown-preview-sizer {
+  max-width: var(--file-line-width) !important;
+}

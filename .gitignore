@@ -1,0 +1,8 @@
+# Trạng thái cửa sổ Obsidian trên máy cá nhân
+.obsidian/workspace*.json
+.trash/
+.claude/
+
+.DS_Store
+Thumbs.db
+~$*

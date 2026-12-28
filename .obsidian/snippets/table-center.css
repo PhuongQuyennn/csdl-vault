@@ -1,0 +1,31 @@
+/* Căn giữa bảng (Live Preview + Reading view) */
+
+/* Live Preview: khung bao bảng co theo nội dung rồi căn giữa */
+.markdown-source-view.mod-cm6 .cm-table-widget,
+.markdown-source-view.mod-cm6 .cm-table-widget .table-wrapper {
+  width: fit-content !important;
+  max-width: 100%;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+.markdown-source-view.mod-cm6 .cm-table-widget table {
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+
+/* Reading view */
+.markdown-rendered .table-wrapper,
+.markdown-rendered table {
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+.markdown-rendered .table-wrapper {
+  width: fit-content;
+  max-width: 100%;
+}
+
+/* Bảng nằm trong callout giữ nguyên căn trái */
+.callout .table-wrapper,
+.callout table {
+  margin-left: 0 !important;
+}

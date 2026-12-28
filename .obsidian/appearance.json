@@ -1,0 +1,11 @@
+{
+  "showRibbon": true,
+  "cssTheme": "Blue Topaz",
+  "theme": "system",
+  "enabledCssSnippets": [
+    "sql-code",
+    "line-width",
+    "table-center"
+  ],
+  "accentColor": "#37ae91"
+}

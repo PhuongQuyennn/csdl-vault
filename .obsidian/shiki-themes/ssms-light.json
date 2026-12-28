@@ -1,0 +1,93 @@
+{
+  "displayName": "SSMS Light",
+  "type": "light",
+  "colors": {
+    "editor.background": "#FFFFFF",
+    "editor.foreground": "#000000"
+  },
+  "tokenColors": [
+    {
+      "settings": {
+        "foreground": "#000000"
+      }
+    },
+    {
+      "name": "Comment",
+      "scope": [
+        "comment",
+        "punctuation.definition.comment"
+      ],
+      "settings": {
+        "foreground": "#008000"
+      }
+    },
+    {
+      "name": "Keyword (SELECT, CREATE, TABLE, PRIMARY KEY, ...)",
+      "scope": [
+        "keyword",
+        "keyword.other",
+        "keyword.control",
+        "storage.modifier",
+        "storage.type",
+        "support.type"
+      ],
+      "settings": {
+        "foreground": "#0000FF"
+      }
+    },
+    {
+      "name": "Operator / punctuation (=, <, AND, OR, (, ), ,)",
+      "scope": [
+        "keyword.operator",
+        "punctuation",
+        "meta.brace",
+        "constant.language"
+      ],
+      "settings": {
+        "foreground": "#808080"
+      }
+    },
+    {
+      "name": "System function (COUNT, SUM, YEAR, GETDATE, ...)",
+      "scope": [
+        "support.function"
+      ],
+      "settings": {
+        "foreground": "#FF00FF"
+      }
+    },
+    {
+      "name": "String",
+      "scope": [
+        "string",
+        "punctuation.definition.string"
+      ],
+      "settings": {
+        "foreground": "#FF0000"
+      }
+    },
+    {
+      "name": "Number",
+      "scope": [
+        "constant.numeric"
+      ],
+      "settings": {
+        "foreground": "#000000"
+      }
+    },
+    {
+      "name": "Identifiers (table / column names) - plain like SSMS",
+      "scope": [
+        "entity.name",
+        "entity.name.function",
+        "constant.other.table-name",
+        "constant.other.database-name",
+        "variable",
+        "string.other.quoted.brackets"
+      ],
+      "settings": {
+        "foreground": "#000000"
+      }
+    }
+  ]
+}

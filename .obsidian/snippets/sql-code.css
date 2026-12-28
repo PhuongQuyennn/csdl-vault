@@ -1,0 +1,172 @@
+/* =========================================================
+   sql-code.css – Khối code SQL kiểu SSMS (sáng) / VS Code (tối)
+   Bật/tắt: Settings → Appearance → CSS snippets → sql-code
+   Sửa màu: đổi các biến --sql-* bên dưới.
+   ========================================================= */
+
+/* ---------- Bảng màu ---------- */
+.theme-light {
+  --sql-bg:        #fbfbfd;
+  --sql-border:    #d0d7de;
+  --sql-label:     #0b5cad;
+  --sql-text:      #1f2328;
+  --sql-keyword:   #0000ff;  /* SELECT, FROM, CREATE …  */
+  --sql-function:  #c700c7;  /* COUNT, SUM, YEAR …      */
+  --sql-string:    #c41a16;  /* 'abc', N'Tiếng Việt'    */
+  --sql-number:    #098658;
+  --sql-comment:   #008000;  /* -- chú thích            */
+  --sql-operator:  #6e7781;  /* = < > , ( )             */
+}
+.theme-dark {
+  --sql-bg:        #1e1e1e;
+  --sql-border:    #3c3c3c;
+  --sql-label:     #4fc1ff;
+  --sql-text:      #d4d4d4;
+  --sql-keyword:   #569cd6;
+  --sql-function:  #dcdcaa;
+  --sql-string:    #ce9178;
+  --sql-number:    #b5cea8;
+  --sql-comment:   #6a9955;
+  --sql-operator:  #a0a0a0;
+}
+
+body {
+  --sql-font: "JetBrains Mono", "Cascadia Code", Consolas, "Courier New", monospace;
+}
+
+/* =========================================================
+   1. READING VIEW (Prism) – chỉ áp dụng cho ```sql / ```tsql
+   ========================================================= */
+.markdown-rendered pre[class*="language-sql"],
+.markdown-rendered pre[class*="language-tsql"] {
+  position: relative;
+  background: var(--sql-bg) !important;
+  border: 1px solid var(--sql-border);
+  border-left: 4px solid var(--sql-label);
+  border-radius: 6px;
+  padding: 1.6em 1em 0.9em !important;
+}
+
+/* Nhãn "SQL" ở góc trên trái */
+.markdown-rendered pre[class*="language-sql"]::before,
+.markdown-rendered pre[class*="language-tsql"]::before {
+  content: "SQL";
+  position: absolute;
+  top: 0.35em;
+  left: 0.9em;
+  font-family: var(--font-interface);
+  font-size: 0.68em;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--sql-label);
+  opacity: 0.85;
+}
+
+.markdown-rendered pre[class*="language-sql"] code,
+.markdown-rendered pre[class*="language-tsql"] code {
+  font-family: var(--sql-font) !important;
+  font-size: 0.88em;
+  line-height: 1.55;
+  color: var(--sql-text) !important;
+  background: transparent !important;
+  tab-size: 4;
+}
+
+.markdown-rendered pre[class*="language-sql"] .token.keyword,
+.markdown-rendered pre[class*="language-sql"] .token.boolean,
+.markdown-rendered pre[class*="language-tsql"] .token.keyword {
+  color: var(--sql-keyword) !important;
+  font-weight: 600;
+}
+.markdown-rendered pre[class*="language-sql"] .token.function,
+.markdown-rendered pre[class*="language-tsql"] .token.function {
+  color: var(--sql-function) !important;
+}
+.markdown-rendered pre[class*="language-sql"] .token.string,
+.markdown-rendered pre[class*="language-tsql"] .token.string {
+  color: var(--sql-string) !important;
+}
+.markdown-rendered pre[class*="language-sql"] .token.number,
+.markdown-rendered pre[class*="language-tsql"] .token.number {
+  color: var(--sql-number) !important;
+}
+.markdown-rendered pre[class*="language-sql"] .token.comment,
+.markdown-rendered pre[class*="language-tsql"] .token.comment {
+  color: var(--sql-comment) !important;
+  font-style: italic;
+}
+.markdown-rendered pre[class*="language-sql"] .token.operator,
+.markdown-rendered pre[class*="language-sql"] .token.punctuation,
+.markdown-rendered pre[class*="language-tsql"] .token.operator,
+.markdown-rendered pre[class*="language-tsql"] .token.punctuation {
+  color: var(--sql-operator) !important;
+}
+
+/* =========================================================
+   2. LIVE PREVIEW / SOURCE (CodeMirror)
+   Áp dụng cho mọi khối code khi đang soạn để màu khớp với Reading view.
+   ========================================================= */
+.markdown-source-view.mod-cm6 .HyperMD-codeblock {
+  font-family: var(--sql-font) !important;
+  font-size: 0.88em;
+  background-color: var(--sql-bg) !important;
+  color: var(--sql-text);
+  border-left: 4px solid var(--sql-label) !important;
+  border-right: 1px solid var(--sql-border);
+}
+.markdown-source-view.mod-cm6 .HyperMD-codeblock-begin {
+  border-top: 1px solid var(--sql-border);
+  border-top-left-radius: 6px;
+  border-top-right-radius: 6px;
+}
+.markdown-source-view.mod-cm6 .HyperMD-codeblock-end {
+  border-bottom: 1px solid var(--sql-border);
+  border-bottom-left-radius: 6px;
+  border-bottom-right-radius: 6px;
+}
+.markdown-source-view.mod-cm6 .HyperMD-codeblock .cm-keyword {
+  color: var(--sql-keyword) !important;
+  font-weight: 600;
+}
+.markdown-source-view.mod-cm6 .HyperMD-codeblock .cm-builtin,
+.markdown-source-view.mod-cm6 .HyperMD-codeblock .cm-variable-2 {
+  color: var(--sql-function) !important;
+}
+.markdown-source-view.mod-cm6 .HyperMD-codeblock .cm-string {
+  color: var(--sql-string) !important;
+}
+.markdown-source-view.mod-cm6 .HyperMD-codeblock .cm-number {
+  color: var(--sql-number) !important;
+}
+.markdown-source-view.mod-cm6 .HyperMD-codeblock .cm-comment {
+  color: var(--sql-comment) !important;
+  font-style: italic;
+}
+.markdown-source-view.mod-cm6 .HyperMD-codeblock .cm-operator,
+.markdown-source-view.mod-cm6 .HyperMD-codeblock .cm-punctuation,
+.markdown-source-view.mod-cm6 .HyperMD-codeblock .cm-bracket {
+  color: var(--sql-operator) !important;
+}
+
+/* =========================================================
+   3. Plugin Shiki Highlighter (Expressive Code) – khung code
+   Màu chữ do theme Shiki quyết định (Settings → Shiki Highlighter).
+   ========================================================= */
+body div.expressive-code {
+  --ec-codeFontFml: var(--sql-font) !important;
+  --ec-codeFontSize: 0.88rem !important;
+  --ec-codeLineHt: 1.6 !important;
+  --ec-brdRad: 6px !important;
+}
+body div.expressive-code .frame pre {
+  border-left: 4px solid var(--sql-label) !important;
+}
+
+/* =========================================================
+   4. Code một dòng trong bảng / đoạn văn (`SELECT …`)
+   ========================================================= */
+.markdown-rendered :not(pre) > code,
+.markdown-source-view.mod-cm6 .cm-inline-code {
+  font-family: var(--sql-font) !important;
+  font-size: 0.86em;
+}
