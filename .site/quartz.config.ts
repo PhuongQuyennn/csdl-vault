@@ -5,6 +5,25 @@ import * as Plugin from "./quartz/plugins"
 // Dùng lại đúng bảng màu SQL kiểu SSMS của vault
 const shikiTheme = (name: string) => JSON.parse(readFileSync(`./shiki-themes/${name}.json`, "utf8"))
 
+const baseUrl = process.env.SITE_BASE_URL ?? "localhost:8080"
+const siteUrl = `${baseUrl.startsWith("localhost") ? "http" : "https"}://${baseUrl}`
+
+// Mặc định Quartz tải CSS công thức từ cdn.jsdelivr.net, có mạng bị chặn (403) làm hỏng công thức.
+// Dùng bản KaTeX đặt ngay trên website (deploy.yml chép vào static/katex).
+const latex = {
+  ...Plugin.Latex({ renderEngine: "katex" }),
+  externalResources: () => ({
+    css: [{ content: `${siteUrl}/static/katex/katex.min.css` }],
+    js: [
+      {
+        src: `${siteUrl}/static/katex/copy-tex.min.js`,
+        loadTime: "afterDOMReady" as const,
+        contentType: "external" as const,
+      },
+    ],
+  }),
+}
+
 const config: QuartzConfig = {
   configuration: {
     pageTitle: "IT004 – Cơ sở dữ liệu",
@@ -13,7 +32,7 @@ const config: QuartzConfig = {
     enablePopovers: true,
     analytics: null,
     locale: "vi-VN",
-    baseUrl: process.env.SITE_BASE_URL ?? "localhost:8080",
+    baseUrl,
     ignorePatterns: [".obsidian"],
     defaultDateType: "modified",
     theme: {
@@ -63,7 +82,7 @@ const config: QuartzConfig = {
       Plugin.TableOfContents(),
       Plugin.CrawlLinks({ markdownLinkResolution: "shortest" }),
       Plugin.Description(),
-      Plugin.Latex({ renderEngine: "katex" }),
+      latex,
     ],
     filters: [Plugin.RemoveDrafts()],
     emitters: [

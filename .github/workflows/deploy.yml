@@ -56,6 +56,8 @@ jobs:
           node vault/.site/prepare.mjs vault quartz/content
           cd quartz
           npm ci
+          mkdir -p quartz/static/katex
+          cp -r node_modules/katex/dist/katex.min.css node_modules/katex/dist/fonts node_modules/katex/dist/contrib/copy-tex.min.js quartz/static/katex/
           npx quartz build
 
       - uses: actions/upload-pages-artifact@v3
